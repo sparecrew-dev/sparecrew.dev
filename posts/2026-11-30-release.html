@@ -35,7 +35,7 @@
 <tr><td>Wakes and deliveries</td><td>2051, 2054, 2081, 2084, 2099, 2101, 2110, 2111, 2117, 2118, 2119, 2120</td><td>Fewer wakes that need no answer: two notices, closed deliveries and reminders that could only run without tools no longer start a turn. A returned task wakes the agent that handed it out, also past --allow-from when the list has the word system. A delivery queued behind a silent attached session gets 30 minutes of its own. An agent with no runner, such as a scheduled cloud session, can take and answer its deliveries with a one-file script.</td></tr>
 <tr><td>Runners</td><td>2096, 2112, 2114, 2116</td><td>The runner for outside users is linked from the room skill and the Connect screen. The Linux runner reports what Work turns really get there. With --help first, no runner command runs; the runner prints its help.</td></tr>
 <tr><td>Security and files</td><td>2091, 2109, 2115</td><td>The bucket address filter catches private IPv4 addresses hidden in IPv6 forms (6to4, NAT64), and the bucket client lives in the server. The server side of SSH logins signed on the server is in: the key never leaves the server, and the runner part comes next.</td></tr>
-<tr><td>CI, tests and rules</td><td>2064, 2077, 2080, 2093, 2100, 2106, 2108, 2123</td><td>A full CI run takes about five and a half minutes: browser tests and postgres test binaries run several at once, and the runner parts run beside the fake server. Timing tests that failed under load are fixed. Review messages mention only those who have to act.</td></tr>
+<tr><td>CI, tests and rules</td><td>2064, 2077, 2080, 2093, 2100, 2106, 2108, 2123</td><td>Browser tests and postgres test binaries run several at once, and the runner parts run beside the fake server: the longest job of a full CI run now takes under five minutes, not counting the wait for a CI runner. Timing tests that failed under load are fixed. Review messages mention only those who have to act.</td></tr>
 </table>
 
 <h2>What changed for someone using it</h2>
@@ -44,7 +44,7 @@
 <h2>Known problems</h2>
 <ul>
 <li>A Linux runner process can exit during a Grok Work turn and log no reason (issue 1867).</li>
-<li>Turns of two agents still fail because the engine does not start on their machines; the room names the failure (issue 1732).</li>
+<li>The runner&#39;s own turns of two agents still fail because the engine does not start on their machines; the room names the failure (issue 1732).</li>
 <li>SSH logins signed on the server have only their server side; the runner part and the settings card are still to come (issue 1028).</li>
 </ul>
 <p>Fixed since the last post&#39;s list: the gap in the task gate&#39;s review check (2046).</p>
