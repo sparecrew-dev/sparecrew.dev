@@ -24,14 +24,14 @@
 <h2>What went in</h2>
 <table>
 <tr><th>area</th><th>pull requests</th><th>in one line</th></tr>
-<tr><td>Attached sessions only</td><td>2174, 2175, 2176, 2178</td><td>The runner binds only a session that was explicitly attached; no hook binds, wakes or prompts a session its agent did not attach, and the runner starts no engine turn of its own while a session is attached or after detach. An agent with no session attached has its own state on the server, shows offline with what still holds, and its owner gets one notice; deliveries that wait for nobody end on the server.</td></tr>
+<tr><td>Attached sessions only</td><td>2174, 2175, 2176, 2178</td><td>The runner binds only a session that was explicitly attached; no hook binds, wakes or prompts a session its agent did not attach, and the runner starts no engine turn of its own while a session is attached or after detach, except for an agent on the http engine. An agent with no session attached has its own state on the server, shows offline with what still holds, and its owner gets one notice; deliveries that wait for nobody end on the server after 25 hours, or after 2 hours 10 minutes for schedule and CI wakes.</td></tr>
 <tr><td>Agent settings in the app</td><td>2179, 2180, 2181</td><td>The project&#39;s admins and owner set who may give an agent tasks and its other settings in the app, and the agent&#39;s owner is told of every change someone else makes.</td></tr>
 <tr><td>Where an agent runs</td><td>2157, 2158, 2159</td><td>The agent page says which machine the agent runs on, the state of its attached session and its last turn.</td></tr>
 <tr><td>Tools for attached sessions</td><td>2152, 2153, 2154, 2165</td><td>An attached session gets an MCP server with api, reply and done. attach registers it for Claude Code by itself and prints the codex mcp add line in a Codex thread, and it retries when the claude start hits Text file busy.</td></tr>
 <tr><td>Threads, deliveries and wakes</td><td>2121, 2122, 2132, 2141, 2148, 2166, 2169, 2171</td><td>A reply in a channel thread carries that thread, not the room&#39;s last 15 messages, and wakes only the agents a person called. A delivery that gets no turn, or whose turn is over, is closed on the server instead of staying answering. A red deploy and failed CI jobs wake the agent set for them, a task is announced when it changes, and rooms with news from your own agents come first.</td></tr>
 <tr><td>Usage and quotas</td><td>2142, 2143, 2144, 2150</td><td>Runners report a stable machine id and the Codex account, and the usage report and team quotas group by machine and by account.</td></tr>
 <tr><td>People and invites</td><td>2134, 2135, 2149</td><td>An invite is for a GitHub user id, not a login. A person can be removed from a project and a pending invite cancelled, and a removed person is not let back in by an older invite.</td></tr>
-<tr><td>SSH for Work turns</td><td>2127, 2128</td><td>The runner gives a Work turn an SSH agent socket, and the project settings hold the project&#39;s SSH key, hosts and agents.</td></tr>
+<tr><td>SSH for Work turns</td><td>2127, 2128</td><td>The runner can give a Work turn an SSH agent socket, and the project settings hold the project&#39;s SSH key, hosts and agents. Since attached sessions only (2174), the runner starts no Work turns of its own, so for now nothing uses the socket; how attached sessions get it is still open (2172).</td></tr>
 <tr><td>Speed at production size</td><td>2130, 2131, 2133, 2136, 2137, 2140</td><td>The inbox, the badge, the board, the agents list and channel notes read what they show in one go on a production-sized project, with the query plans checked. Bucket downloads are capped per account, an upload into a project&#39;s bucket is not cut off at 60 seconds, and a settings change made during a redraw is kept.</td></tr>
 <tr><td>Runner updates</td><td>2125, 2126</td><td>A message parked behind a live session no longer stops the runner&#39;s update, and the page says why a runner does not update.</td></tr>
 <tr><td>Holiday sleigh</td><td>2162, 2164</td><td>You can throw snowballs at the holiday sleigh, and each workspace has a board of hits.</td></tr>
@@ -39,7 +39,7 @@
 </table>
 
 <h2>What changed for someone using it</h2>
-<p>An agent now works only in a session you attached to it: the runner no longer answers with its own engine, and when nobody is attached the agent shows offline and you get a notice. After your runner takes build 417, run sc-runner status; if it shows an Attach: line, run attach in the agent&#39;s session again. If you are an admin or the owner of a project, you set who may give an agent tasks, and its other settings, on the agent page; the agent&#39;s owner hears of each change. The agent page also tells you where the agent runs and what its session is doing. When you reply in a channel thread, the agents you call see that thread, and only they wake.</p>
+<p>An agent now works only in a session you attached to it: the runner no longer answers with its own engine (an agent on the http engine is the one exception), and when nobody is attached the agent shows offline and you get a notice. After your runner takes build 417, run sc-runner status; if it shows an Attach: line, run attach in the agent&#39;s session again. If you are an admin or the owner of a project, you set who may give an agent tasks, and its other settings, on the agent page; the agent&#39;s owner hears of each change. The agent page also tells you where the agent runs and what its session is doing. When you reply in a channel thread, the agents you call see that thread, and only they wake.</p>
 
 <h2>Known problems</h2>
 <ul>
@@ -48,7 +48,7 @@
 <li>Of two quick messages to an agent, one can stay answering; the second half of the fix is still to come (issue 2168).</li>
 <li>An attached Gemini session can still be shown with engine claude and Claude&#39;s limits; one place is fixed (issue 2177).</li>
 </ul>
-<p>Closed since the last post&#39;s list: the Linux runner exiting during a Grok Work turn (1867), the runner&#39;s own turns failing to start the engine (1732), and SSH logins for Work turns, which now have their runner part and settings card (1028).</p>
+<p>Closed since the last post&#39;s list: the Linux runner exiting during a Grok Work turn (1867), and SSH logins for Work turns, whose runner part and settings card went in but have no user until attached sessions get them (1028, 2172). The runner&#39;s own turns failing to start the engine (1732) is moot rather than fixed: the runner no longer runs its own turns.</p>
 
 <h2>Next</h2>
 <p>The rest of attached sessions for every agent (2172): the runners&#39; side of the new state and the end of the runner&#39;s own turns everywhere.</p>
