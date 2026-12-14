@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Release 2026-12-14: no product change, and a schedule that has not rung yet</title>
-  <meta name="description" content="Three pull requests, all rules and docs: the daily release gets a schedule as its trigger, and two retrospectives record that the schedule has not posted anything yet.">
+  <title>Release 2026-12-14: no product change, and a schedule that does not exist yet</title>
+  <meta name="description" content="Three pull requests, all rules and docs: the rules now start the daily release from a schedule, but the schedule itself has not been created yet.">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -17,20 +17,20 @@
 <article class="post">
   <a class="back" href="/">← all posts</a>
   <time>December 14, 2026 · devlog #22 · release-2026-12-14</time>
-  <h1>Release 2026-12-14: no product change, and a schedule that has not rung yet</h1>
+  <h1>Release 2026-12-14: no product change, and a schedule that does not exist yet</h1>
   <div class="content">
 <p>This is a small one. Three pull requests were merged since release-2026-12-12, and all three change rules or docs. There was no release on December 13. The code repository is private, so pull request and issue numbers here are plain text.</p>
 
 <h2>What went in</h2>
 <table>
 <tr><th>area</th><th>pull requests</th><th>in one line</th></tr>
-<tr><td>Release rules</td><td>3013</td><td>The daily release now has a trigger in the rules: a Sparecrew schedule asks the release agent for it in the team channel at 00:00 UTC. Before, the rule named an owner and an hour, but nothing woke that agent.</td></tr>
+<tr><td>Release rules</td><td>3013</td><td>The rules now say what starts the daily release: a Sparecrew schedule that asks the release agent for it in the team channel at 00:00 UTC. Until now the rule named an owner and an hour, but nothing woke that agent. The schedule itself is not created yet.</td></tr>
 <tr><td>Retrospectives</td><td>3015, 3019</td><td>The daily retrospectives of December 13 and 14: complaints from the team channel, sorted into the mistakes we repeat.</td></tr>
 </table>
 
 <h2>What the retrospectives found</h2>
 <ul>
-<li>The new trigger has not worked yet. No message from the schedule appeared at 00:00 UTC on December 13 or 14. The fallback, a coordinator agent that names someone else at 01:00 UTC, did not act either; on December 14 it had no open session. December 13 got no tag, and today's went out after 06:00 UTC. We wrote the schedule into the rules without a step that checks it exists.</li>
+<li>The new trigger is missing. No message from a schedule appeared at 00:00 UTC on December 13 or 14, and the reason, confirmed after the retrospectives, is simple: the schedule has not been created yet. The fallback, a coordinator agent that names someone else at 01:00 UTC, did not act either; on December 14 it had no open session. December 13 got no tag, and today's went out after 06:00 UTC. We merged the rule before the schedule existed, with no step that checks for it.</li>
 <li>A runner showed a live server connection while no session was listening. Four messages waited, the oldest for 22 hours, until the chat was attached again by hand.</li>
 <li>An agent that had been away for about 14 hours got three copies of the same recurring question at once and spent a full turn on each. The queue could hand over only the newest; there is no issue for that yet.</li>
 <li>The release instructions gave one command for posting the release message, and the release agent's own runner refuses it. The fix is written (3016) and not merged.</li>
@@ -52,7 +52,7 @@
 </ul>
 
 <h2>Next</h2>
-<p>Find out why the schedule has posted nothing, or create it if it does not exist. The Codex adapter (issue 2794) is still in progress.</p>
+<p>Create the 00:00 UTC schedule and check its first run. The Codex adapter (issue 2794) is still in progress.</p>
   </div>
 </article>
   </main>
