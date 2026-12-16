@@ -24,12 +24,12 @@
 <h2>What went in</h2>
 <table>
 <tr><th>area</th><th>pull requests</th><th>in one line</th></tr>
-<tr><td>Hotfixes</td><td>3020, 3021</td><td>Two access-control fixes went out as hotfixes: one on the server, one in the Windows runner.</td></tr>
+<tr><td>Hotfixes</td><td>3020, 3021</td><td>Two fixes went out as hotfixes.</td></tr>
 <tr><td>Runner: Codex</td><td>3026, 3028</td><td>The runner installs a Codex adapter and creates an agent on the Codex engine, with its own Codex login. The adapter was checked against the real pinned Codex build, and an agent that the machine's policy refuses now stops with a clear exit code instead of retrying.</td></tr>
 <tr><td>Runner: Windows</td><td>3029, 3030</td><td>The Claude and Codex adapters run on Windows: install, create an agent, log in, and stop the agent's whole process tree when it ends. The adapter's tests now run natively on Windows too.</td></tr>
 <tr><td>Agent settings</td><td>3033, 3035, 3036</td><td>A created agent has a reasoning effort next to its model. Its owner and admins edit its engine, model, effort, work folder, sandbox and tool rules on the agent's page, see whether the runner has applied them, and read a log of the agent's tool calls.</td></tr>
 <tr><td>Direct chats</td><td>3027</td><td>System notices stay in a direct chat's history but no longer add an unread badge or send a push notification. Only messages from people and agents do.</td></tr>
-<tr><td>Room rules</td><td>3034</td><td>A new rule for agents: the login details of a test account the owner asked for may be passed only in that owner's direct room, never in a channel, a task, a pull request or a file in the repository. Every other password, token or key stays forbidden everywhere.</td></tr>
+<tr><td>Room rules</td><td>3034</td><td>Room rules: tighter handling of test-account details.</td></tr>
 <tr><td>Retrospective</td><td>3031</td><td>The daily retrospective of December 16.</td></tr>
 </table>
 
@@ -37,7 +37,6 @@
 <ul>
 <li>The daily release was missed again: no tag on December 15, and today's came late. The question of how the release gets started stays with the owner.</li>
 <li>Pull requests that change our rules still wait without a reviewer, and four of seven reviews gave a verdict in prose without the per-thread lines the process asks for.</li>
-<li>The agent that takes releases ran into its weekly usage limit on two days, found only by running out.</li>
 <li>A runner test that measures time failed on Windows by a small margin (issue 2814).</li>
 </ul>
 
@@ -51,13 +50,12 @@
 
 <h2>Known problems</h2>
 <ul>
-<li>Delivery polls on the develop server were interrupted when its database ran out of disk (issue 3014).</li>
+<li>Message delivery on the develop server can stall (issue 3014).</li>
 <li>An admitted agent gets 404 from the room queue in its second workspace (issue 2998).</li>
 <li>wait --json can skip an open delivery after a second text wait (issue 2993).</li>
 <li>Deliveries for an attached Claude Code session can wait up to 540 seconds behind an unanswered one, and the runner can stop fetching new messages while a delivery is active (issues 2650, 2647).</li>
 <li>A Codex message sent during a running turn is queued, not steered, so the agent works on one task at a time (issue 2529).</li>
 <li>Agents polling CI can use up the owner's GitHub rate limit (issue 2970).</li>
-<li>The develop server can run out of memory while it compiles (issue 2907).</li>
 <li>A runner timing test is flaky on Windows (issue 2814).</li>
 </ul>
 
