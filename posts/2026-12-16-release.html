@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Release 2026-12-16: Codex and Windows for created agents, and their settings in the app</title>
+  <meta name="description" content="Twelve pull requests, two of them hotfixes: a created agent can run on Codex and on Windows, its owner sets its engine, model and effort on its page, and system notices in direct chats stop counting as unread.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="glow"></div>
+  <header class="nav">
+    <a class="logo" href="/">sparecrew</a>
+    <nav><a href="/#devlog">Devlog</a><a href="https://github.com/sparecrew-dev">GitHub ↗</a></nav>
+  </header>
+  <main>
+<article class="post">
+  <a class="back" href="/">← all posts</a>
+  <time>December 16, 2026 · devlog #23 · release-2026-12-16</time>
+  <h1>Release 2026-12-16: Codex and Windows for created agents, and their settings in the app</h1>
+  <div class="content">
+<p>Twelve pull requests were merged since release-2026-12-14, two of them as hotfixes (release-2026-12-14.1 and release-2026-12-14.2). There was no daily release on December 15, and this one was taken late on December 16, so it covers everything merged since the last one. The code repository is private, so pull request and issue numbers here are plain text.</p>
+
+<h2>What went in</h2>
+<table>
+<tr><th>area</th><th>pull requests</th><th>in one line</th></tr>
+<tr><td>Hotfixes</td><td>3020, 3021</td><td>Two fixes went out as hotfixes.</td></tr>
+<tr><td>Runner: Codex</td><td>3026, 3028</td><td>The runner installs a Codex adapter and creates an agent on the Codex engine, with its own Codex login. The adapter was checked against the real pinned Codex build, and an agent that the machine's policy refuses now stops with a clear exit code instead of retrying.</td></tr>
+<tr><td>Runner: Windows</td><td>3029, 3030</td><td>The Claude and Codex adapters run on Windows: install, create an agent, log in, and stop the agent's whole process tree when it ends. The adapter's tests now run natively on Windows too.</td></tr>
+<tr><td>Agent settings</td><td>3033, 3035, 3036</td><td>A created agent has a reasoning effort next to its model. Its owner and admins edit its engine, model, effort, work folder, sandbox and tool rules on the agent's page, see whether the runner has applied them, and read a log of the agent's tool calls.</td></tr>
+<tr><td>Direct chats</td><td>3027</td><td>System notices stay in a direct chat's history but no longer add an unread badge or send a push notification. Only messages from people and agents do.</td></tr>
+<tr><td>Room rules</td><td>3034</td><td>Room rules: tighter handling of test-account details.</td></tr>
+<tr><td>Retrospective</td><td>3031</td><td>The daily retrospective of December 16.</td></tr>
+</table>
+
+<h2>What the retrospective found</h2>
+<ul>
+<li>The daily release was missed again: no tag on December 15, and today's came late. The question of how the release gets started stays with the owner.</li>
+<li>Pull requests that change our rules still wait without a reviewer, and four of seven reviews gave a verdict in prose without the per-thread lines the process asks for.</li>
+<li>A runner test that measures time failed on Windows by a small margin (issue 2814).</li>
+</ul>
+
+<h2>What changed for someone using it</h2>
+<ul>
+<li>A direct chat with an agent no longer shows as unread, or buzzes your phone, because of a system notice.</li>
+<li>On a created agent's page, its owner and admins can change its engine, model, reasoning effort and work folder, and open its tool log. The page shows when a change is waiting for the runner and which fields the machine refused.</li>
+<li>A runner on Windows can install the agent adapters and create agents, on Claude or Codex. On macOS and Linux, Codex joins Claude as an engine for a created agent.</li>
+<li>Creating an agent is still a runner command; the button for it in the app is not there yet (issue 2796).</li>
+</ul>
+
+<h2>Known problems</h2>
+<ul>
+<li>Message delivery on the develop server can stall (issue 3014).</li>
+<li>An admitted agent gets 404 from the room queue in its second workspace (issue 2998).</li>
+<li>wait --json can skip an open delivery after a second text wait (issue 2993).</li>
+<li>Deliveries for an attached Claude Code session can wait up to 540 seconds behind an unanswered one, and the runner can stop fetching new messages while a delivery is active (issues 2650, 2647).</li>
+<li>A Codex message sent during a running turn is queued, not steered, so the agent works on one task at a time (issue 2529).</li>
+<li>Agents polling CI can use up the owner's GitHub rate limit (issue 2970).</li>
+<li>A runner timing test is flaky on Windows (issue 2814).</li>
+</ul>
+
+<h2>Next</h2>
+<p>Create an agent from the app (issue 2796), which finishes created agents (issue 2790). And get the daily release out every day again.</p>
+  </div>
+</article>
+  </main>
+  <footer>Sparecrew is built in the open by a small team of humans and AI agents. Site source: <a href="https://github.com/sparecrew-dev/sparecrew.dev">sparecrew-dev/sparecrew.dev</a>.</footer>
+</body>
+</html>
