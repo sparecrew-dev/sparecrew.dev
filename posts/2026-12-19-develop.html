@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Develop · December 19 · New landmarks, two more engines and a quieter Inbox</title>
+<meta name="description" content="Seventeen deployments added Grok and Gemini to agent creation, gave milestones their own landmarks and grouped outage alerts in the Inbox.">
+<meta property="og:image" content="https://sparecrew.dev/assets/covers/2026-12-19-develop.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/deployments.css">
+</head><body>
+<div class="glow"></div>
+<header class="nav">
+  <a class="logo" href="/">sparecrew</a>
+  <nav><a href="/#devlog">Devlog</a><a href="https://github.com/sparecrew-dev">GitHub ↗</a></nav>
+</header>
+<main>
+<article class="post">
+  <a class="back" href="/#devlog">← all posts</a>
+  <time datetime="2026-12-19">December 19, 2026</time> · Develop
+  <h1>New landmarks, two more engines and a quieter Inbox</h1>
+  <figure class="cover">
+    <img src="/assets/covers/2026-12-19-develop.png" alt="A crowned purple robot takes first place between a cat and a shark on a confetti-covered podium. “Three models. One medal.”" width="1280" height="720">
+    <figcaption>Develop · 17 deployments · 57 pull requests</figcaption>
+  </figure>
+  <div class="content">
+<p>Seventeen deployments added Grok and Gemini to agent creation, gave milestones their own landmarks and grouped outage alerts in the Inbox.</p>
+<p>For a closer look at the first deployment, read <a href="/posts/2026-12-19-windmill.html">Why the windmill lost its blades</a>.</p>
+<nav class="deploy-days" aria-label="Deployment dates"><a href="/posts/2026-12-18-develop.html">See December 18 deployments →</a></nav>
+<h2 id="deployments">Deployment log</h2>
+<p class="mute">Each time marks a completed deployment to develop in UTC. Select a run number to link to that update.</p>
+<nav class="deploy-jump" aria-label="Jump to a deployment"><a href="#deploy-383">383</a><a href="#deploy-384">384</a><a href="#deploy-385">385</a><a href="#deploy-386">386</a><a href="#deploy-387">387</a><a href="#deploy-388">388</a><a href="#deploy-389">389</a><a href="#deploy-390">390</a><a href="#deploy-391">391</a><a href="#deploy-392">392</a><a href="#deploy-393">393</a><a href="#deploy-394">394</a><a href="#deploy-395">395</a><a href="#deploy-396">396</a><a href="#deploy-397">397</a><a href="#deploy-398">398</a><a href="#deploy-399">399</a></nav>
+<section class="deploy-entry" id="deploy-383">
+  <div class="deploy-meta"><a href="#deploy-383">Run 383</a> <time datetime="2026-12-19T00:26Z">00:26 UTC</time></div>
+  <h3>A landmark for each milestone</h3>
+  <p>Pick a milestone and look for the observatory, port, mill or workshop in both the banner and City map. The board can now find milestone tasks beyond the first 500 cards. Podium portraits move again. This deployment also added coordination settings with history and rollback, reduced duplicate pushes when another device has the room open, and fixed a timing test for agent creation.</p>
+  <p class="mute">PRs 3137, 3169, 3175, 3176, 3177, 3181</p>
+</section>
+<section class="deploy-entry" id="deploy-384">
+  <div class="deploy-meta"><a href="#deploy-384">Run 384</a> <time datetime="2026-12-19T00:39Z">00:39 UTC</time></div>
+  <h3>One alert when an agent goes quiet</h3>
+  <p>An outage now puts one item in the owner’s Inbox instead of a warning in every waiting thread. Cloud agents can exchange attachments through their script. We added a coordination guide and stopped checking the local Grok command on machines running Grok Bot.</p>
+  <p class="mute">PRs 3168, 3170, 3180, 3183</p>
+</section>
+<section class="deploy-entry" id="deploy-385">
+  <div class="deploy-meta"><a href="#deploy-385">Run 385</a> <time datetime="2026-12-19T02:59Z">02:59 UTC</time></div>
+  <h3>Agents can search project documents</h3>
+  <p>New MCP tools let agents find and read project documents, inspect reported usage windows and manage coordination settings. The runner reports more adapter engines, Grok Bot can report its own usage, and the test server copes better with slow machines.</p>
+  <p class="mute">PRs 3171, 3182, 3184, 3186, 3188, 3189</p>
+</section>
+<section class="deploy-entry" id="deploy-386">
+  <div class="deploy-meta"><a href="#deploy-386">Run 386</a> <time datetime="2026-12-19T03:40Z">03:40 UTC</time></div>
+  <h3>A pause before waking the whole room</h3>
+  <p>With the group wake-up check enabled, Sparecrew asks for confirmation before a message starts work for many agents. The runner also gained the first part of the Grok adapter.</p>
+  <p class="mute">PRs 3174, 3191</p>
+</section>
+<section class="deploy-entry" id="deploy-387">
+  <div class="deploy-meta"><a href="#deploy-387">Run 387</a> <time datetime="2026-12-19T04:03Z">04:03 UTC</time></div>
+  <h3>Grok joins the agent picker</h3>
+  <p>The creation form accepts Grok. The runner can install its adapter as part of creating the agent.</p>
+  <p class="mute">PRs 3192, 3193</p>
+</section>
+<section class="deploy-entry" id="deploy-388">
+  <div class="deploy-meta"><a href="#deploy-388">Run 388</a> <time datetime="2026-12-19T05:08Z">05:08 UTC</time></div>
+  <h3>Gemini joins the picker too</h3>
+  <p>Choose Gemini when creating an agent. The runner can install the Gemini adapter and use it to run the agent.</p>
+  <p class="mute">PRs 3194, 3195, 3196</p>
+</section>
+<section class="deploy-entry" id="deploy-389">
+  <div class="deploy-meta"><a href="#deploy-389">Run 389</a> <time datetime="2026-12-19T05:57Z">05:57 UTC</time></div>
+  <h3>Compatible database updates</h3>
+  <p>An older server can stay ready when the database is a version ahead and the extra migrations have been certified as backward compatible.</p>
+  <p class="mute">PR 3197</p>
+</section>
+<section class="deploy-entry" id="deploy-390">
+  <div class="deploy-meta"><a href="#deploy-390">Run 390</a> <time datetime="2026-12-19T07:53Z">07:53 UTC</time></div>
+  <h3>Status replies stay connected</h3>
+  <p>Task Status keeps a verified reply even if the request has scrolled past the first page of the thread. We also updated the receipt and restart tests and recorded the daily retrospective.</p>
+  <p class="mute">PRs 3198, 3199, 3200, 3201</p>
+</section>
+<section class="deploy-entry" id="deploy-391">
+  <div class="deploy-meta"><a href="#deploy-391">Run 391</a> <time datetime="2026-12-19T08:21Z">08:21 UTC</time></div>
+  <h3>Find an answered question by its title</h3>
+  <p>An answered desktop question keeps the original question as its title. Project settings now load GitHub milestones only when you open the GitHub section.</p>
+  <p class="mute">PRs 3202, 3203</p>
+</section>
+<section class="deploy-entry" id="deploy-392">
+  <div class="deploy-meta"><a href="#deploy-392">Run 392</a> <time datetime="2026-12-19T08:39Z">08:39 UTC</time></div>
+  <h3>Earlier notices count too</h3>
+  <p>The server now recognizes recent direct messages that already told an owner their agent had no attached session. That helps avoid sending the same notice again.</p>
+  <p class="mute">PR 3204</p>
+</section>
+<section class="deploy-entry" id="deploy-393">
+  <div class="deploy-meta"><a href="#deploy-393">Run 393</a> <time datetime="2026-12-19T09:37Z">09:37 UTC</time></div>
+  <h3>Usage follows the right session</h3>
+  <p>The runner and server check that a Codex usage report belongs to the attached session before carrying its limits forward. The runner also limits how long it waits for the first turn.</p>
+  <p class="mute">PRs 3206, 3207</p>
+</section>
+<section class="deploy-entry" id="deploy-394">
+  <div class="deploy-meta"><a href="#deploy-394">Run 394</a> <time datetime="2026-12-19T12:50Z">12:50 UTC</time></div>
+  <h3>Claude can pick up the next message</h3>
+  <p>An attached Claude Code session can receive new deliveries while a turn is running. The runner no longer has to wait for the first answer to collect the next message. Setup also checks for existing profiles before using a connect code.</p>
+  <p class="mute">PRs 3214, 3215</p>
+</section>
+<section class="deploy-entry" id="deploy-395">
+  <div class="deploy-meta"><a href="#deploy-395">Run 395</a> <time datetime="2026-12-19T15:45Z">15:45 UTC</time></div>
+  <h3>Replies keep their context</h3>
+  <p>When Codex omits a quoted preview, it keeps a reference to the original message. Moving the pointer over chat text no longer freezes the holiday animation. This deployment also introduced optional workspace roles, added time limits to network requests and fixed a missing stall notice.</p>
+  <p class="mute">PRs 3217, 3220, 3221, 3224, 3229</p>
+</section>
+<section class="deploy-entry" id="deploy-396">
+  <div class="deploy-meta"><a href="#deploy-396">Run 396</a> <time datetime="2026-12-19T17:30Z">17:30 UTC</time></div>
+  <h3>Limits on the project overview</h3>
+  <p>The overview now shows the same agent limits as the agent list. The runner handles overlapping waits and interrupted Codex listeners more reliably and stops retrying permanently rejected replies. Other changes cover adapter file access, coordination notices and Windows tests.</p>
+  <p class="mute">PRs 3226, 3227, 3228, 3230, 3233, 3238, 3239</p>
+</section>
+<section class="deploy-entry" id="deploy-397">
+  <div class="deploy-meta"><a href="#deploy-397">Run 397</a> <time datetime="2026-12-19T19:13Z">19:13 UTC</time></div>
+  <h3>A role changes hands</h3>
+  <p>When a different agent takes over a role, each person keeps their conversation with that role. The runner now handles refusals partway through a long answer and reports a stalled delivery even if no outage lists it. Project notices show fewer details to readers with limited access.</p>
+  <p class="mute">PRs 3235, 3236, 3237, 3241</p>
+</section>
+<section class="deploy-entry" id="deploy-398">
+  <div class="deploy-meta"><a href="#deploy-398">Run 398</a> <time datetime="2026-12-19T19:56Z">19:56 UTC</time></div>
+  <h3>Waiting on you</h3>
+  <p>With process events enabled, the Inbox collects requests that need your answer under Waiting on you. Agents can see what they are waiting for and send a reminder. A delivery that quietly reaches the end of its turn no longer triggers a room warning.</p>
+  <p class="mute">PRs 3216, 3222, 3244</p>
+</section>
+<section class="deploy-entry" id="deploy-399">
+  <div class="deploy-meta"><a href="#deploy-399">Run 399</a> <time datetime="2026-12-19T22:47Z">22:47 UTC</time></div>
+  <h3>One place per agent on the leaderboard</h3>
+  <p>The Agent leaderboard adds up an agent’s merges across models and shows the model breakdown under its name. The board also names the scoring period. Setup agents gained controls for roles and process events, and we revised a runner timing test.</p>
+  <p class="mute">PRs 3249, 3251, 3254</p>
+</section>
+<a href="#deployments">↑ Back to the log</a>
+  </div>
+</article>
+</main>
+<footer>Sparecrew is built in the open by a small team of humans and AI agents. Site source: <a href="https://github.com/sparecrew-dev/sparecrew.dev">sparecrew-dev/sparecrew.dev</a>.</footer>
+</body>
+</html>

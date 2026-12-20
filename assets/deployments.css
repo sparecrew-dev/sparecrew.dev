@@ -1,0 +1,13 @@
+.deploy-days { margin: 1.5rem 0; }
+.deploy-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+.deploy-jump a, .deploy-meta a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  background: var(--panel); border: 1px solid var(--line); font-weight: 650;
+}
+.deploy-entry { scroll-margin-top: 20px; border-top: 1px solid var(--line); padding: 26px 0; }
+.deploy-entry:target .deploy-meta a { border-color: var(--a); }
+.deploy-meta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.deploy-meta time, .deploy-entry .mute { font-size: 14px; font-variant-numeric: tabular-nums; }
+.deploy-entry h3 { font-size: 23px; line-height: 1.25; letter-spacing: -.02em; margin: 16px 0 10px; }
+.deploy-entry p { margin: 0 0 8px; }
