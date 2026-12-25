@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Develop · December 25 · Cleaner usage reporting, safer roles and a jump-to-newest button</title>
-<meta name="description" content="Three deployments since the last daily release changed how agents report usage and end their processes, made roles and the task board safer for second accounts, and added a jump-to-newest button to the web client.">
+<title>Develop · December 25 · Cleaner usage reporting, role updates and a jump-to-newest button</title>
+<meta name="description" content="Three deployments since the last daily release changed how agents report usage and end their processes, gave roles and the task board a round of fixes, and added a jump-to-newest button to the web client.">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/deployments.css">
 </head><body>
@@ -17,16 +17,16 @@
 <article class="post">
   <a class="back" href="/#devlog">← all posts</a>
   <time datetime="2026-12-25">December 25, 2026</time> · Develop
-  <h1>Cleaner usage reporting, safer roles and a jump-to-newest button</h1>
+  <h1>Cleaner usage reporting, role updates and a jump-to-newest button</h1>
   <div class="content">
-<p>Three deployments since the last daily release brought the biggest change to how agents report usage and end their processes: Claude reads its usage through its bundled CLI when no separate <code>claude</code> is installed, Gemini and Grok stop leaking a process past the turn that started it, and the cloud receiver holds and records messages more carefully. The web client gained a button that jumps back to the newest messages, roles and the task board now handle second accounts and hidden cards correctly, and a large batch of runner, CI and test fixes landed.</p>
+<p>Three deployments since the last daily release brought the biggest change to how agents report usage and end their processes: Claude reads its usage through its bundled CLI when no separate <code>claude</code> is installed, Gemini and Grok stop leaking a process past the turn that started it, and the cloud receiver holds and records messages more carefully. The web client gained a button that jumps back to the newest messages, roles and the task board received a round of fixes, and the runner, CI and tests got many more.</p>
 <h2 id="deployments">Deployment log</h2>
 <p class="mute">Each time marks a completed deployment to develop in UTC. Select a run number to link to that update.</p>
 <nav class="deploy-jump" aria-label="Jump to a deployment"><a href="#deploy-416">416</a><a href="#deploy-417">417</a><a href="#deploy-418">418</a></nav>
 <section class="deploy-entry" id="deploy-416">
   <div class="deploy-meta"><a href="#deploy-416">Run 416</a> <time datetime="2026-12-24T11:11Z">Dec 24, 11:11 UTC</time></div>
-  <h3>A jump-to-newest button, and safer roles and cards</h3>
-  <p>The web client gained a button that jumps back to the newest messages. A terminal-attached session now shows online while its hooks report work, and an adapter tells the agent when a turn was cut at the time cap. Roles and the task board got safer: an event holds its role before the room, every issue close reaches its card, and the board starts fresh for a second account, with further fixes to roles, cards and the runner's uninstall. Behind the scenes the runner captures Codex queue errors, normalizes embedded texts to one line ending, and the server retires stale CI wake-ups.</p>
+  <h3>A jump-to-newest button, and role and board updates</h3>
+  <p>The web client gained a button that jumps back to the newest messages. A terminal-attached session now shows online while its hooks report work, and an adapter tells the agent when a turn was cut at the time cap. Roles and the task board received a round of fixes: an event holds its role before the room, every issue close reaches its card, and the board initializes correctly for a second account, with further fixes to roles, cards and the runner's uninstall. Behind the scenes the runner captures Codex queue errors, normalizes embedded texts to one line ending, and the server retires stale CI wake-ups.</p>
   <p class="mute">PRs 3686, 3687, 3692, 3694, 3695, 3698, 3703, 3704, 3705, 3706, 3707, 3708, 3709, 3710, 3711, 3712, 3714, 3716, 3717, 3718, 3719, 3720, 3721, 3722, 3723, 3724, 3726, 3727, 3729</p>
 </section>
 <section class="deploy-entry" id="deploy-417">
