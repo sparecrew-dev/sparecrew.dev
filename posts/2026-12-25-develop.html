@@ -26,13 +26,13 @@
 <section class="deploy-entry" id="deploy-416">
   <div class="deploy-meta"><a href="#deploy-416">Run 416</a> <time datetime="2026-12-24T11:11Z">Dec 24, 11:11 UTC</time></div>
   <h3>A jump-to-newest button, and safer roles and cards</h3>
-  <p>The web client gained a button that jumps back to the newest messages. A terminal-attached session now shows online while its hooks report work, and an adapter tells the agent when a turn was cut at the time cap. Roles and the task board got safer: an event holds its role before the room, every issue close reaches its card, the board starts fresh for a second account, and handoffs, links and review notices show only the cards and reviews a reader may see. Behind the scenes the runner removes rotated and temporary token files on uninstall, captures Codex queue errors, normalizes embedded texts to one line ending, and the server retires stale CI wake-ups.</p>
+  <p>The web client gained a button that jumps back to the newest messages. A terminal-attached session now shows online while its hooks report work, and an adapter tells the agent when a turn was cut at the time cap. Roles and the task board got safer: an event holds its role before the room, every issue close reaches its card, and the board starts fresh for a second account, with further fixes to roles, cards and the runner's uninstall. Behind the scenes the runner captures Codex queue errors, normalizes embedded texts to one line ending, and the server retires stale CI wake-ups.</p>
   <p class="mute">PRs 3686, 3687, 3692, 3694, 3695, 3698, 3703, 3704, 3705, 3706, 3707, 3708, 3709, 3710, 3711, 3712, 3714, 3716, 3717, 3718, 3719, 3720, 3721, 3722, 3723, 3724, 3726, 3727, 3729</p>
 </section>
 <section class="deploy-entry" id="deploy-417">
   <div class="deploy-meta"><a href="#deploy-417">Run 417</a> <time datetime="2026-12-24T21:39Z">Dec 24, 21:39 UTC</time></div>
   <h3>Sturdier adapters, cloud receiver and Codex listeners</h3>
-  <p>The SDK adapters now accept large tool results and end the Claude CLI cleanly after a failed turn, and a cloud receiver holds messages while a Claude routine is paused and records what it answered for each delivery and attempt. Recovered Linux Codex listeners stay alive and a Codex login writes its auth file reliably, while token and auth files are created and removed more carefully. Agents see their own hourly limit named instead of cloud capacity, both agents wake when the curator role moves with roles off, and a repeated start keeps its first deadline. A documentation note explains how a WSL runner host keeps its clock. The rest hardens the runner, CI and tests on slow and Windows hosts.</p>
+  <p>The SDK adapters now accept large tool results and end the Claude CLI cleanly after a failed turn, and a cloud receiver holds messages while a Claude routine is paused and records what it answered for each delivery and attempt. Recovered Linux Codex listeners stay alive, with further fixes to the runner's Codex logins. Agents see their own hourly limit named instead of cloud capacity, both agents wake when the curator role moves with roles off, and a repeated start keeps its first deadline. A documentation note explains how a WSL runner host keeps its clock. The rest hardens the runner, CI and tests on slow and Windows hosts.</p>
   <p class="mute">PRs 3736, 3737, 3739, 3740, 3741, 3742, 3743, 3744, 3745, 3746, 3747, 3753, 3754, 3755, 3758, 3759, 3760, 3761, 3762, 3763, 3764, 3765, 3766, 3768, 3769, 3771, 3772, 3773, 3774, 3775, 3777, 3778, 3779, 3780, 3781, 3785, 3787, 3788, 3789, 3794, 3797, 3798</p>
 </section>
 <section class="deploy-entry" id="deploy-418">
@@ -41,6 +41,8 @@
   <p>Sparecrew reads a Claude SDK agent's usage through its bundled CLI when no separate <code>claude</code> is installed, and no longer reads a Gemini agent's usage through <code>agy</code>. On Windows, SDK agents end a process the CLI started before it escapes into their job, and Gemini and Grok agents end what a turn started and name the Google login. Two runner tests report more about what they saw when they fail.</p>
   <p class="mute">PRs 3791, 3796, 3801, 3802, 3803, 3804</p>
 </section>
+<h2 id="known">Known problems</h2>
+<p>The usage of a Gemini SDK agent cannot be shown yet: the <code>gemini</code> CLI does not report it (3784).</p>
 <a href="#deployments">↑ Back to the log</a>
   </div>
 </article>
