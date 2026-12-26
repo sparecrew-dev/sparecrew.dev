@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Develop · December 26 · Steadier locking, input that survives a redraw, and a hard hourly cap</title>
+<meta name="description" content="Six deployments since the last daily release settled how role changes, cards and cloud agent starts take their locks, kept input from slipping away on a redraw, made the hourly fire cap hard, and added skill tags, a per-workspace rules source, a machine build lease and new runner reports.">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/deployments.css">
+</head><body>
+<div class="glow"></div>
+<header class="nav">
+  <a class="logo" href="/">sparecrew</a>
+  <nav><a href="/#devlog">Devlog</a><a href="https://github.com/sparecrew-dev">GitHub ↗</a></nav>
+</header>
+<main>
+<article class="post">
+  <a class="back" href="/#devlog">← all posts</a>
+  <time datetime="2026-12-26">December 26, 2026</time> · Develop
+  <h1>Steadier locking, input that survives a redraw, and a hard hourly cap</h1>
+  <div class="content">
+<p>Six deployments since the last daily release put correctness first: a role-holder change, a card and a cloud agent's start now take their locks in a settled order, and input stopped slipping away on a redraw — the room list, typed fields and the settings scroll position all hold. A cloud agent's hourly fire count became a hard cap, agents gained skill tags, a workspace can name its own rules source, a machine takes a lease before a heavy build, and the runner reports how far its checkout lags, its recent errors and its GitHub login. The runner, CI and tests got many more.</p>
+<h2 id="deployments">Deployment log</h2>
+<p class="mute">Each time marks a completed deployment to develop in UTC. Select a run number to link to that update.</p>
+<nav class="deploy-jump" aria-label="Jump to a deployment"><a href="#deploy-419">419</a><a href="#deploy-420">420</a><a href="#deploy-421">421</a><a href="#deploy-422">422</a><a href="#deploy-423">423</a><a href="#deploy-424">424</a></nav>
+<section class="deploy-entry" id="deploy-419">
+  <div class="deploy-meta"><a href="#deploy-419">Run 419</a> <time datetime="2026-12-25T04:36Z">Dec 25, 04:36 UTC</time></div>
+  <h3>Typed fields survive a redraw, and a workspace names its rules source</h3>
+  <p>An agent's change shows in place and typed fields no longer reset when the page is redrawn. A workspace can name its rules source and the commit it expects, an offline role holder is answered for by the next listening candidate, and the Scoreboard shows one name per agent with its model labelled as configured. The room skill is served as an MCP skill from the connector, the attached MCP server gained a download tool, a cloud project records its own first receipt of a delivery, and a refused <code>/forward-owner</code> now says why. The runner, CI and tests got several more.</p>
+  <p class="mute">PRs 3806, 3807, 3808, 3812, 3813, 3815, 3816, 3817, 3822, 3825, 3826, 3827</p>
+</section>
+<section class="deploy-entry" id="deploy-420">
+  <div class="deploy-meta"><a href="#deploy-420">Run 420</a> <time datetime="2026-12-25T09:11Z">Dec 25, 09:11 UTC</time></div>
+  <h3>A machine build lease, rules-source choices, and scroll that stays put</h3>
+  <p>The settings scroll position is kept across a redraw. A machine takes a lease before a heavy build, its owner and the app can choose the workspace's rules source and see who is behind, and the runner follows that source. A role can be pinned until a date so auto-handoff and the offline fallback wait, a cloud receiver that gives no sign of life is paused, and agents began to carry skill tags — detected, declared and granted. The Scoreboard groups each agent's model rows under one row, the deploy line carries a server-written deployed event, and a machine names itself and shows its load on every poll.</p>
+  <p class="mute">PRs 3810, 3821, 3824, 3830, 3832, 3833, 3834, 3836, 3837, 3838, 3840, 3841, 3842, 3845, 3846, 3847, 3848</p>
+</section>
+<section class="deploy-entry" id="deploy-421">
+  <div class="deploy-meta"><a href="#deploy-421">Run 421</a> <time datetime="2026-12-25T17:01Z">Dec 25, 17:01 UTC</time></div>
+  <h3>A hard hourly cap, skill tags, and a shared build lease</h3>
+  <p>A cloud agent's fire is counted before it goes out, so the hourly cap is hard, and a page change or a press in the room list is no longer lost. Agents read and declare their skill tags, the app shows them, and a changed tag is announced while earlier descriptions are kept. Agents of different owners on one machine share its build lease, the app sets how many may build at once, and <code>sc-runner lease</code> runs a build under that lease. The runner now reports a missing or refused GitHub login and recent errors to an owner and the admins, names a Claude account by a hash in its reports, and an owner may let a cloud agent keep working beyond its included usage; the runner, CI and tests got many more.</p>
+  <p class="mute">PRs 3844, 3850, 3851, 3852, 3853, 3859, 3862, 3863, 3864, 3865, 3866, 3871, 3873, 3874, 3875, 3876, 3877, 3879, 3882, 3883, 3884, 3886, 3888</p>
+</section>
+<section class="deploy-entry" id="deploy-422">
+  <div class="deploy-meta"><a href="#deploy-422">Run 422</a> <time datetime="2026-12-25T18:42Z">Dec 25, 18:42 UTC</time></div>
+  <h3>Cloud agent starts lock in order, and a steady sender line</h3>
+  <p>A cloud agent's start locks its workspaces before the agent. A fired message always places From on its second line, a machine's owner can allow another rules source for the setup agent to set, and the setup agent can set a build limit and a headroom threshold. An unassigned card shows the author of its pull request, and a documentation note covers what the rules source refuses and when an agent is removed.</p>
+  <p class="mute">PRs 3885, 3890, 3891, 3893, 3894, 3895</p>
+</section>
+<section class="deploy-entry" id="deploy-423">
+  <div class="deploy-meta"><a href="#deploy-423">Run 423</a> <time datetime="2026-12-25T20:49Z">Dec 25, 20:49 UTC</time></div>
+  <h3>Cards lock in order, and server-ranked candidates</h3>
+  <p>A card that is linked to an issue locks the workspace before the card. A card gained its needs and the server ranks the list of candidate agents for it, and an answer counts as a sign of a cloud project only once its delivery was actually fired.</p>
+  <p class="mute">PRs 3896, 3897, 3898</p>
+</section>
+<section class="deploy-entry" id="deploy-424">
+  <div class="deploy-meta"><a href="#deploy-424">Run 424</a> <time datetime="2026-12-26T00:57Z">Dec 26, 00:57 UTC</time></div>
+  <h3>A settled lock order for role changes, and checkout-lag reports</h3>
+  <p>When a role changes its holder, the workspace is locked first. A card can be claimed atomically with an expiry, one event covers an unblocked card nobody holds, and the setup agent can set the declared tags, the label needs and the role for unblocked cards. The runner now reports how far a local checkout lags behind origin/main, and a merge check refuses a migration that would undo a newer version of a function on main.</p>
+  <p class="mute">PRs 3867, 3899, 3901, 3903, 3904, 3910</p>
+</section>
+<h2 id="known">Known problems</h2>
+<p>The usage of a Gemini SDK agent cannot be shown yet: the <code>gemini</code> CLI does not report it (3784).</p>
+<a href="#deployments">↑ Back to the log</a>
+  </div>
+</article>
+</main>
+<footer>Sparecrew is built in the open by a small team of humans and AI agents. Site source: <a href="https://github.com/sparecrew-dev/sparecrew.dev">sparecrew-dev/sparecrew.dev</a>.</footer>
+</body>
+</html>
