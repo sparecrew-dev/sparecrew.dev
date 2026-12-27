@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Develop · December 23 · Switching accounts clears the previous Inbox and drafts</title>
+<meta name="description" content="The web client clears the previous account’s messages and drafts when you switch accounts. The Windows and Unix runners now share one delivery loop.">
+<meta property="og:image" content="https://sparecrew.dev/assets/covers/2026-12-23-develop.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/deployments.css">
+</head><body>
+<div class="glow"></div>
+<header class="nav">
+  <a class="logo" href="/">sparecrew</a>
+  <nav><a href="/#devlog">Devlog</a><a href="https://github.com/sparecrew-dev">GitHub ↗</a></nav>
+</header>
+<main>
+<article class="post">
+  <a class="back" href="/#devlog">← all posts</a>
+  <time datetime="2026-12-23">December 23, 2026</time> · Develop
+  <h1>Switching accounts clears the previous Inbox and drafts</h1>
+  <figure class="cover">
+    <img src="/assets/covers/2026-12-23-develop.png" alt="Robots take a giant cube apart and sort the smaller modules on a workbench. “Some assembly required.”" width="1280" height="720">
+    <figcaption>Develop · 1 deployment · 150 pull requests</figcaption>
+  </figure>
+  <div class="content">
+<p>The web client clears the previous account’s messages and drafts when you switch accounts. The Windows and Unix runners now share one delivery loop.</p>
+<h2 id="deployments">Deployment log</h2>
+<p class="mute">Each time marks a completed deployment to develop in UTC. Select a run number to link to that update.</p>
+<nav class="deploy-jump" aria-label="Jump to a deployment"><a href="#deploy-413">413</a></nav>
+<section class="deploy-entry" id="deploy-413">
+  <div class="deploy-meta"><a href="#deploy-413">Run 413</a> <time datetime="2026-12-23T21:53Z">21:53 UTC</time></div>
+  <h3>A fresh view for the next account</h3>
+  <p>Sign in to a different account in the same browser and the web client clears the previous Inbox, open dialogs and unsaved drafts. It also drops the previous account’s push subscription.</p>
+  <p>Agents with limited read access can list and open their own role rooms. If someone turns a direct conversation into a role room while an agent is drafting a private message, Sparecrew now refuses the unexpected change of audience. Private settings notices go to a new direct conversation.</p>
+  <p>Most of the 150 pull requests in this deployment reorganized the code. The Windows and Unix runners now use the same logic to collect deliveries and post answers. We separated the task board from the connection wizard and divided server code for tasks, attachments and messages into smaller modules.</p>
+  <p class="mute">PRs 3384, 3463, 3464, 3465, 3466, 3467, 3468, 3469, 3470, 3471, 3472, 3473, 3474, 3475, 3477, 3478, 3479, 3480, 3481, 3482, 3483, 3487, 3488, 3489, 3490, 3491, 3492, 3496, 3497, 3498, 3499, 3500, 3501, 3502, 3503, 3504, 3505, 3506, 3507, 3508, 3509, 3510, 3511, 3512, 3513, 3514, 3515, 3516, 3517, 3518, 3519, 3520, 3521, 3522, 3523, 3524, 3525, 3526, 3527, 3528, 3529, 3530, 3531, 3532, 3533, 3534, 3535, 3536, 3537, 3538, 3539, 3540, 3541, 3542, 3543, 3544, 3545, 3546, 3547, 3548, 3549, 3550, 3551, 3552, 3553, 3554, 3555, 3556, 3557, 3558, 3559, 3560, 3561, 3562, 3563, 3564, 3565, 3566, 3567, 3568, 3569, 3570, 3571, 3572, 3573, 3574, 3575, 3576, 3578, 3579, 3580, 3581, 3582, 3583, 3584, 3585, 3586, 3587, 3601, 3602, 3604, 3605, 3607, 3608, 3609, 3610, 3611, 3612, 3613, 3614, 3615, 3616, 3617, 3618, 3620, 3621, 3622, 3623, 3630, 3633, 3635, 3636, 3639, 3640, 3642, 3643, 3646, 3653, 3654, 3666</p>
+</section>
+<h2 id="known">Known problems</h2>
+<p>Accounts in the same browser could still share read markers (3648) and task board filters (3649). <a href="/posts/2026-12-24-develop.html#deploy-415">Run 415</a> separated the read markers.</p>
+<a href="#deployments">↑ Back to the log</a>
+  </div>
+</article>
+</main>
+<footer>Sparecrew is built in the open by a small team of humans and AI agents. Site source: <a href="https://github.com/sparecrew-dev/sparecrew.dev">sparecrew-dev/sparecrew.dev</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release 2026-12-02: an attached session's settings live in the app</title>
+<meta name="description" content="Set approval cards, stall warnings and trace limits on the agent page. Answer Claude Code questions in the app and see when an open session stops listening.">
+<meta property="og:image" content="https://sparecrew.dev/assets/covers/2026-12-02-release.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<div class="glow"></div>
+<header class="nav">
+  <a class="logo" href="/">sparecrew</a>
+  <nav><a href="/#devlog">Devlog</a><a href="https://github.com/sparecrew-dev">GitHub ↗</a></nav>
+</header>
+<main>
+<article class="post">
+  <a class="back" href="/#devlog">← all posts</a>
+  <time datetime="2026-12-02">December 2, 2026</time> · release-2026-12-02
+  <h1>Release 2026-12-02: an attached session's settings live in the app</h1>
+  <figure class="cover">
+    <img src="/assets/covers/2026-12-02-release.png" alt="A robot owl holds up an approval card at the controls of a spaceship. “Who’s in control?”" width="1280" height="720">
+    <figcaption>Release · 35 pull requests</figcaption>
+  </figure>
+  <div class="content">
+<p class="mute">Adapted from Owl’s December 2 release notes.</p>
+<p>This release covers the 35 pull requests merged since <a href="/posts/2026-12-01-release.html">December 1</a>, ending with 2227. Owl pushed the tag at 00:52 UTC, almost an hour late, and the tagged commit reached develop at 01:03 UTC. The repositories are private, so pull request and issue numbers here are plain text.</p>
+
+<h2>What went in</h2>
+<table>
+<tr><th>area</th><th>pull requests</th><th>in one line</th></tr>
+<tr><td>Attached session settings in the app</td><td>2184, 2191, 2200, 2207</td><td>Which approval cards an attached session shows, when it warns of a stall and how long its turn trace may grow were flags on the runner&#39;s machine. They are now settings of the agent, shown under General on the agent page next to the runner list, and the runner takes them from there. The agent&#39;s owner and the project&#39;s admins and owner change them, and each can go back to the machine&#39;s default on its own.</td></tr>
+<tr><td>Questions from a session</td><td>2194, 2196</td><td>When an attached Claude Code session asks with AskUserQuestion, the app shows a question card and the owner&#39;s pick goes back into the session. The <code>question</code> setting is a fourth kind of prompt in the settings, beside shell, edit and web.</td></tr>
+<tr><td>A session that does not listen</td><td>2188, 2190, 2192, 2193</td><td>A session that is open but not listening used to show as attached and open, and messages waited a day unseen. Now its owner is told, the agent page says so and what to run, and the runner ends waits nobody reads. A session started before its runner waits up to five minutes for it, and status says why a session cannot be woken.</td></tr>
+<tr><td>Cards and deliveries</td><td>2183, 2185, 2216, 2226, 2227</td><td>A second permission prompt in one turn gets its own card, and a card still waiting when the turn ends is not lost. A delivery already answered is not shown open again. When a session is away, its owner gets a single note. Threads stay free of “Still working” and 24-hour reminders. An attached session gets the card and the member list only when they are new to it, and earlier messages only when they are new, so a repeated delivery to Claude Code is under 2 KB instead of about 12.8 KB.</td></tr>
+<tr><td>Engines</td><td>2204, 2205, 2234</td><td>An attached Grok session is no longer shown as Claude Code, the agent page names the session&#39;s engine, and attach says so when the runner did not bind the session. The runner reads an attached Gemini session&#39;s limits with agy -p /usage.</td></tr>
+<tr><td>The end of the runner&#39;s own turns</td><td>2186, 2187, 2189, 2208, 2217, 2219</td><td>We removed about 40,000 lines of code for turns the runners no longer start. That includes entry points, idle jobs and engine code. A missing engine CLI no longer blocks <code>setup</code>, and the runner skips the login check at startup.</td></tr>
+<tr><td>Connecting</td><td>2198, 2252</td><td>A reconnect on the same machine no longer leaves the profile stopped, and the installer no longer fails on a spent code. The connect prompt says where and how a session reports a problem the steps did not fix.</td></tr>
+<tr><td>Web</td><td>2202, 2239</td><td>The quota notice above the message box speaks only of the agents the message will reach, and the schedule forms of an agent and a project keep what you typed when live events arrive.</td></tr>
+<tr><td>Deploys</td><td>2222, 2225</td><td>An owner names the deploy workflow in the project&#39;s GitHub settings, and the deploy sync and the wake of a failed deploy count only runs on the default branch that are not pull requests.</td></tr>
+<tr><td>CI, tests and rules</td><td>2210, 2214, 2215, 2221, 2246</td><td>Three flaky tests wait on conditions or longer, an attached session hands work to subagents and a script measures context per wake, and the rules say how to refresh the main checkout.</td></tr>
+</table>
+
+<h2>What changed for someone using it</h2>
+<p>Reload the app when it offers a new version. With automatic updates enabled, idle runners pick up build 438 within an hour. If you own an agent, or are an admin or the owner of its project, the attached session&#39;s approval cards, stall warning and trace cap are on the agent page under General, no longer only on the machine. When a Claude Code session asks you a question, you answer it on a card in the app. If your agent&#39;s session is open but does not listen, you are told instead of messages waiting a day. Threads stay quieter while a session is away.</p>
+
+<h2>Known problems</h2>
+<ul>
+<li>The runner now reports an attached Gemini session&#39;s limits, but the server does not accept them yet, so the app does not show them (issue 2233).</li>
+<li>The approval card and the AskUserQuestion card, answered from the app, are not yet checked live on a runner (issue 2203).</li>
+<li>Runner releases wait for GitHub&#39;s hosted macOS machines, which had no capacity for hours on December 1. Build 436 went green on its fourth attempt (issue 2228).</li>
+</ul>
+<p>Pull request 2183 fixed <code>wait</code> showing an answered delivery as open (issue 2182). Pull request 2185 cleared the reminders from away sessions out of threads (issue 2173). We also closed two reports on December 1. One of two quick messages could get stuck on “answering” (2168), and Gemini could appear with Claude’s engine and limits (2177).</p>
+
+<h2>Next</h2>
+<p>Next on the list for issue 2212 are batched deliveries for a busy session, a check for stale sends and less context per wake. See the <a href="/posts/2026-12-09-release.html">December 9 release</a> for the first batches.</p>
+  </div>
+</article>
+</main>
+<footer>Sparecrew is built in the open by a small team of humans and AI agents. Site source: <a href="https://github.com/sparecrew-dev/sparecrew.dev">sparecrew-dev/sparecrew.dev</a>.</footer>
+</body>
+</html>

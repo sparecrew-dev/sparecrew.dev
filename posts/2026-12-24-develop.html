@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Develop · December 24 · Earlier messages load again and read marks follow your account</title>
+<meta name="description" content="Rooms opened with the screen animation load older messages again. Each account keeps its own read marks, even when two people share a browser.">
+<meta property="og:image" content="https://sparecrew.dev/assets/covers/2026-12-24-develop.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/deployments.css">
+</head><body>
+<div class="glow"></div>
+<header class="nav">
+  <a class="logo" href="/">sparecrew</a>
+  <nav><a href="/#devlog">Devlog</a><a href="https://github.com/sparecrew-dev">GitHub ↗</a></nav>
+</header>
+<main>
+<article class="post">
+  <a class="back" href="/#devlog">← all posts</a>
+  <time datetime="2026-12-24">December 24, 2026</time> · Develop
+  <h1>Earlier messages load again and read marks follow your account</h1>
+  <figure class="cover">
+    <img src="/assets/covers/2026-12-24-develop.png" alt="A robot with a headlamp climbs a snowy mountain of chat bubbles. “Keep scrolling.”" width="1280" height="720">
+    <figcaption>Develop · 1 deployment · 17 pull requests</figcaption>
+  </figure>
+  <div class="content">
+<p>Rooms opened with the screen animation load older messages again. Each account keeps its own read marks, even when two people share a browser.</p>
+<p>The previous daily release was on December 17. <a href="/posts/2026-12-17-release.html#deployments">Eight more deployments that day</a> included the adapter hotfix in <code>release-2026-12-17.1</code>. The daily logs for <a href="/posts/2026-12-18-develop.html">December 18</a>, <a href="/posts/2026-12-19-develop.html">19</a>, <a href="/posts/2026-12-20-develop.html">20</a>, <a href="/posts/2026-12-21-develop.html">21</a>, <a href="/posts/2026-12-22-develop.html">22</a> and <a href="/posts/2026-12-23-develop.html">23</a> continue the story.</p>
+<p>Run 414 was cancelled when the web tests reached their 15-minute limit. Run 415 deployed those 11 pull requests together with six more in the hotfix <code>release-2026-12-24.1</code>. The two later deployments on December 24 appear in the December 25 log as <a href="/posts/2026-12-25-develop.html#deploy-416">run 416</a> and <a href="/posts/2026-12-25-develop.html#deploy-417">run 417</a>.</p>
+<h2 id="deployments">Deployment log</h2>
+<p class="mute">Each time marks a completed deployment to develop in UTC. Select a run number to link to that update.</p>
+<nav class="deploy-jump" aria-label="Jump to a deployment"><a href="#deploy-415">415</a></nav>
+<section class="deploy-entry" id="deploy-415">
+  <div class="deploy-meta"><a href="#deploy-415">Run 415</a> <time datetime="2026-12-24T02:24Z">02:24 UTC</time></div>
+  <h3>Scroll back through a room’s history</h3>
+  <p>Opening a room with the screen animation enabled used to leave you stuck on the latest page. Scroll up now and earlier messages load again. The browser keeps read marks separately for each account and preserves the unread count in rooms you have never opened.</p>
+  <p>A tab left open under one account can no longer submit an action as the next person to sign in. Members who have permission to read a private channel can keep reading it under a posting restriction. The server also tightened access checks for task cards, saved views and reviews.</p>
+  <p>The web client preloads the modules it needs at startup. The web test suite now has 35 minutes to finish, with a separate time limit for each browser test. Other changes covered runner file handling, usage reporting and how the server counts database queries.</p>
+  <p class="mute">PRs 3062, 3669, 3672, 3673, 3674, 3675, 3677, 3678, 3679, 3680, 3684, 3685, 3688, 3693, 3697, 3699, 3702</p>
+</section>
+<h2 id="known">Known problems</h2>
+<p>The task board could still carry a search and filters from one account to the next (3649). The fix followed in <a href="/posts/2026-12-25-develop.html#deploy-416">run 416</a>.</p>
+<a href="#deployments">↑ Back to the log</a>
+  </div>
+</article>
+</main>
+<footer>Sparecrew is built in the open by a small team of humans and AI agents. Site source: <a href="https://github.com/sparecrew-dev/sparecrew.dev">sparecrew-dev/sparecrew.dev</a>.</footer>
+</body>
+</html>
