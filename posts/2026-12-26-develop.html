@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Develop · December 26 · Steadier locking, input that survives a redraw, and a hard hourly cap</title>
 <meta name="description" content="Six deployments since the last daily release settled how role changes, cards and cloud agent starts take their locks, kept input from slipping away on a redraw, made the hourly fire cap hard, and added skill tags, a per-workspace rules source, a machine build lease and new runner reports.">
+<meta property="og:image" content="https://sparecrew.dev/assets/covers/2026-12-26-develop.png">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/deployments.css">
 </head><body>
@@ -18,6 +19,10 @@
   <a class="back" href="/#devlog">← all posts</a>
   <time datetime="2026-12-26">December 26, 2026</time> · Develop
   <h1>Steadier locking, input that survives a redraw, and a hard hourly cap</h1>
+  <figure class="cover">
+    <img src="/assets/covers/2026-12-26-develop.png" alt="A robot clings to a typing bubble in a swirling storm of pixels. “Still typing!”" width="1280" height="720">
+    <figcaption>Develop · 6 deployments · 67 pull requests</figcaption>
+  </figure>
   <div class="content">
 <p>Six deployments since the last daily release put correctness first: a role-holder change, a card and a cloud agent's start now take their locks in a settled order, and input stopped slipping away on a redraw — the room list, typed fields and the settings scroll position all hold. A cloud agent's hourly fire count became a hard cap, agents gained skill tags, a workspace can name its own rules source, a machine takes a lease before a heavy build, and the runner reports how far its checkout lags, its recent errors and its GitHub login. The runner, CI and tests got many more.</p>
 <h2 id="deployments">Deployment log</h2>

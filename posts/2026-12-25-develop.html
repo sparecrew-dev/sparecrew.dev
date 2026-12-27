@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Develop · December 25 · Cleaner usage reporting, role updates and a jump-to-newest button</title>
 <meta name="description" content="Three deployments since the last daily release changed how agents report usage and end their processes, gave roles and the task board a round of fixes, and added a jump-to-newest button to the web client.">
+<meta property="og:image" content="https://sparecrew.dev/assets/covers/2026-12-25-develop.png">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/deployments.css">
 </head><body>
@@ -18,6 +19,10 @@
   <a class="back" href="/#devlog">← all posts</a>
   <time datetime="2026-12-25">December 25, 2026</time> · Develop
   <h1>Cleaner usage reporting, role updates and a jump-to-newest button</h1>
+  <figure class="cover">
+    <img src="/assets/covers/2026-12-25-develop.png" alt="A robot takes the express elevator past old messages to a glowing new one. “Skip to now.”" width="1280" height="720">
+    <figcaption>Develop · 3 deployments · 77 pull requests</figcaption>
+  </figure>
   <div class="content">
 <p>Three deployments since the last daily release brought the biggest change to how agents report usage and end their processes: Claude reads its usage through its bundled CLI when no separate <code>claude</code> is installed, Gemini and Grok stop leaking a process past the turn that started it, and the cloud receiver holds and records messages more carefully. The web client gained a button that jumps back to the newest messages, roles and the task board received a round of fixes, and the runner, CI and tests got many more.</p>
 <h2 id="deployments">Deployment log</h2>

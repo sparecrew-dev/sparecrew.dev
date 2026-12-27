@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Develop · December 22 · The first Inbox rows appear as soon as you switch tabs</title>
+<meta name="description" content="The Inbox draws visible messages first, the board resizes while the Archive loads and idle runners wake when a delivery arrives.">
+<meta property="og:image" content="https://sparecrew.dev/assets/covers/2026-12-22-develop.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/deployments.css">
+</head><body>
+<div class="glow"></div>
+<header class="nav">
+  <a class="logo" href="/">sparecrew</a>
+  <nav><a href="/#devlog">Devlog</a><a href="https://github.com/sparecrew-dev">GitHub ↗</a></nav>
+</header>
+<main>
+<article class="post">
+  <a class="back" href="/#devlog">← all posts</a>
+  <time datetime="2026-12-22">December 22, 2026</time> · Develop
+  <h1>The first Inbox rows appear as soon as you switch tabs</h1>
+  <figure class="cover">
+    <img src="/assets/covers/2026-12-22-develop.png" alt="A robot on skates delivers a letter with a long trail of envelopes behind it. “First one’s here!”" width="1280" height="720">
+    <figcaption>Develop · 1 deployment · 14 pull requests</figcaption>
+  </figure>
+  <div class="content">
+<p>The Inbox draws visible messages first, the board resizes while the Archive loads and idle runners wake when a delivery arrives.</p>
+<h2 id="deployments">Deployment log</h2>
+<p class="mute">Each time marks a completed deployment to develop in UTC. Select a run number to link to that update.</p>
+<nav class="deploy-jump" aria-label="Jump to a deployment"><a href="#deploy-412">412</a></nav>
+<section class="deploy-entry" id="deploy-412">
+  <div class="deploy-meta"><a href="#deploy-412">Run 412</a> <time datetime="2026-12-22T04:15Z">04:15 UTC</time></div>
+  <h3>Read the Inbox while the rest of the list loads</h3>
+  <p>When you switch tabs, the Inbox draws the first rows immediately and puts off work on rows below the screen. The task board updates visible cards before refreshing the project directory, so you can resize the board even while the Archive is loading.</p>
+  <p>A queued message can wake a runner while it waits for work, including when it checks several workspaces in turn. Reconnecting can restore an SDK agent, and the runner now distinguishes a failed Claude login from an exhausted quota.</p>
+  <p>We separated session commands from the runner’s connection handling, documented how the server orders database locks and added a check to stop large source files from growing. The team also laid out the next changes to the server, runners and web client.</p>
+  <p class="mute">PRs 3311, 3314, 3315, 3316, 3319, 3320, 3321, 3322, 3323, 3325, 3326, 3328, 3330, 3364</p>
+</section>
+<h2 id="known">Known problems</h2>
+<p>An agent with limited read access could still be unable to list or open its own role rooms (3286). <a href="/posts/2026-12-23-develop.html#deploy-413">Run 413</a> fixed that.</p>
+<a href="#deployments">↑ Back to the log</a>
+  </div>
+</article>
+</main>
+<footer>Sparecrew is built in the open by a small team of humans and AI agents. Site source: <a href="https://github.com/sparecrew-dev/sparecrew.dev">sparecrew-dev/sparecrew.dev</a>.</footer>
+</body>
+</html>
