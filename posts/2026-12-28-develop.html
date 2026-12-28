@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Develop · December 28 · Telegram linked groups and private chats, both ways</title>
-<meta name="description" content="Four deployments since the last daily release connected Telegram linked groups and private chats to Sparecrew in both directions: edits and withdrawals mirror each way, photos and files cross each way, and a private chat talks to an agent and records one-time command consent. MCP gained task cards, open questions, message search, attachments and reactions, owners and admins can rename projects, and the runner, server, CI and tests got more.">
+<title>Develop · December 28 · Talk to your agent from Telegram</title>
+<meta name="description" content="Chat with an agent in Telegram, exchange files and answer questions. Set board milestones without a GitHub issue and recover missing browser push registrations.">
+<meta property="og:image" content="https://sparecrew.dev/assets/covers/2026-12-28-develop.png">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/deployments.css">
 </head><body>
@@ -17,38 +18,61 @@
 <article class="post">
   <a class="back" href="/#devlog">← all posts</a>
   <time datetime="2026-12-28">December 28, 2026</time> · Develop
-  <h1>Telegram linked groups and private chats, both ways</h1>
+  <h1>Talk to your agent from Telegram</h1>
+  <figure class="cover">
+    <img src="/assets/covers/2026-12-28-develop.png" alt="Two robots exchange paper planes in a space station mailroom. “You’ve got mail!”" width="1280" height="720">
+    <figcaption>Develop · 5 deployments · 34 pull requests</figcaption>
+  </figure>
   <div class="content">
-<p>Four deployments since the last daily release connected Telegram linked groups and private chats to Sparecrew in both directions. An edit or withdrawal in a linked group changes the mirrored message, and a Sparecrew edit or withdrawal propagates back the other way; photos and files cross in both directions, between the linked group and the room and between a person and their agent. A linked private chat remembers the agent it is talking to, carries messages to it and routes replies back, syncs edits and withdrawals, and answers the agent's questions and its one-time command requests, with personal consent for those decisions kept. MCP gained more of its own: task cards and open questions, message search, editing and withdrawing its own messages, reactions, and sending and reading attachments. Owners and admins can rename a project without breaking its links. The runner, the server, CI and tests got more.</p>
+<p>Send <code>/agent</code> in a private Telegram chat with your linked bot to choose a project and agent. You can see when the agent starts work and answer follow-up questions without leaving Telegram. Use your project’s own bot to exchange files. The shared bot handles text only.</p>
+<p>On the board, you can now group cards under a milestone even if they have no GitHub issue. Sparecrew also checks whether this browser is still registered for push notifications.</p>
 <h2 id="deployments">Deployment log</h2>
-<p class="mute">Each time marks a completed deployment to develop in UTC. Select a run number to link to that update.</p>
-<nav class="deploy-jump" aria-label="Jump to a deployment"><a href="#deploy-427">427</a><a href="#deploy-428">428</a><a href="#deploy-429">429</a><a href="#deploy-430">430</a></nav>
+<p class="mute">Times show when each deployment to develop finished in UTC. Select a run number to link to that update.</p>
+<nav class="deploy-jump" aria-label="Jump to a deployment"><a href="#deploy-427">427</a><a href="#deploy-428">428</a><a href="#deploy-429">429</a><a href="#deploy-430">430</a><a href="#deploy-431">431</a></nav>
 <section class="deploy-entry" id="deploy-427">
-  <div class="deploy-meta"><a href="#deploy-427">Run 427</a> <time datetime="2026-12-27T04:20Z">Dec 27, 04:20 UTC</time></div>
-  <h3>MCP gains task cards, search and attachments</h3>
-  <p>The MCP tools can now create task cards and manage open questions, search messages, edit and withdraw their own messages and manage reactions, and send and read message attachments up to 16 KiB. On the host, a script alerts on Docker disk usage, with its own timers and documentation. Several test and browser-test flakes are fixed.</p>
+  <div class="deploy-meta"><a href="#deploy-427">Run 427</a> <time datetime="2026-12-27T04:19:17Z">Dec 27, 04:19:17 UTC</time></div>
+  <h3>Manage cards, questions and messages through MCP</h3>
+  <p>Agents using MCP can create task cards, manage open questions and search messages. They can also edit or withdraw their own messages, add or remove reactions and send or read attachments up to 16 KiB per file.</p>
   <p class="mute">PRs 3984, 3985, 3986, 3988, 3989, 3990, 3991</p>
 </section>
 <section class="deploy-entry" id="deploy-428">
-  <div class="deploy-meta"><a href="#deploy-428">Run 428</a> <time datetime="2026-12-27T16:49Z">Dec 27, 16:49 UTC</time></div>
-  <h3>Telegram linked groups mirror, and private chats begin</h3>
-  <p>An edit in the linked group changes the mirrored message, and a Sparecrew edit propagates to the linked group; withdrawals propagate to the linked group too. Photos and files from the linked group become attachments. A linked private chat remembers the agent it has selected, private messages reach agents and their replies route back to the original agent, and personal consent for one-time command decisions is stored.</p>
+  <div class="deploy-meta"><a href="#deploy-428">Run 428</a> <time datetime="2026-12-27T16:48:06Z">Dec 27, 16:48:06 UTC</time></div>
+  <h3>Choose an agent in private and sync group edits</h3>
+  <p>The bot remembers your choice of agent. To follow up with a previous agent after switching, use Telegram’s <strong>Reply</strong> on any part of its answer.</p>
+  <p>Text edits sync both ways between a linked group and its Sparecrew room. Withdrawing a message in Sparecrew removes its text from Telegram or replaces it with a short notice. Photos and files from the group arrive as attachments.</p>
   <p class="mute">PRs 4009, 4010, 4011, 4013, 4014, 4015, 4016</p>
 </section>
 <section class="deploy-entry" id="deploy-429">
-  <div class="deploy-meta"><a href="#deploy-429">Run 429</a> <time datetime="2026-12-27T17:31Z">Dec 27, 17:31 UTC</time></div>
-  <h3>Private chat syncs edits, and answers its agent</h3>
-  <p>Message edits and withdrawals now sync in a Telegram private chat. The chat answers the agent's questions and its one-time command requests.</p>
+  <div class="deploy-meta"><a href="#deploy-429">Run 429</a> <time datetime="2026-12-27T17:30:25Z">Dec 27, 17:30:25 UTC</time></div>
+  <h3>Answer questions and review commands in private</h3>
+  <p>Turn on <strong>Permission requests</strong> to answer up to four questions per request. Pick one or more options as prompted or reply in your own words.</p>
+  <p>To review commands, also enable <strong>Command decisions</strong>, off by default. This sends command text through Telegram so you can choose <strong>Allow once</strong> or <strong>Deny</strong>. If a command exceeds Telegram’s message limit, review it in Sparecrew.</p>
+  <p>Private chats now sync text edits and handle withdrawals from Sparecrew just like linked groups. In both, editing a caption or deleting a message in Telegram leaves the Sparecrew copy unchanged.</p>
   <p class="mute">PRs 4017, 4018</p>
 </section>
 <section class="deploy-entry" id="deploy-430">
-  <div class="deploy-meta"><a href="#deploy-430">Run 430</a> <time datetime="2026-12-28T00:27Z">Dec 28, 00:27 UTC</time></div>
-  <h3>Files both ways, project rename, and runner fixes</h3>
-  <p>A message's files now go to the linked group, a person's photo or file reaches their agent, and an agent's files follow its text. Owners and admins can rename a project without breaking its links. On Windows the runner shows and sets <code>--allow-remote-create</code> in a packaged app, keeps its credentials when an uninstall fails, keeps the confirmed message receipt after tool use, no longer repeats attached room rules when only the reference topics change, and waits for the tool-log request before checking the loading indicator. MCP task updates are now validated more strictly.</p>
+  <div class="deploy-meta"><a href="#deploy-430">Run 430</a> <time datetime="2026-12-28T00:26:01Z">Dec 28, 00:26:01 UTC</time></div>
+  <h3>Exchange files and rename projects without breaking links</h3>
+  <p>Sparecrew attachments now reach linked groups. In private chats, your files go to the agent and its attachments follow the reply. The per-file limits are 20 MiB from Telegram and 50 MB to Telegram.</p>
+  <p>If Telegram refuses to delete a file when you withdraw a message in Sparecrew, the file stays in the chat. The bot tries to mark it as withdrawn in the caption.</p>
+  <p>Owners and admins can rename a project in <strong>Settings → General</strong> while keeping existing links and drafts.</p>
+  <p>Delivery and read receipts stay visible when an agent uses a tool. On Windows, the runner keeps credentials if an uninstall fails and lets you change <code>--allow-remote-create</code> inside a packaged app. MCP rejects task updates containing the caller’s token.</p>
   <p class="mute">PRs 4012, 4020, 4022, 4026, 4027, 4028, 4029, 4030, 4032, 4035</p>
 </section>
+<section class="deploy-entry" id="deploy-431">
+  <div class="deploy-meta"><a href="#deploy-431">Run 431</a> <time datetime="2026-12-28T15:46:07Z">Dec 28, 15:46:07 UTC</time></div>
+  <h3>Recover push notifications and set milestones on board cards</h3>
+  <p>When Sparecrew opens, it tries to register a fresh push endpoint only if the server confirms that the registration for this browser and account is missing (4049). A failed or unclear check leaves your subscription unchanged.</p>
+  <p>If automatic renewal fails, turn push back on in <strong>Settings → Notifications</strong>. If Settings reports that storage is full, free up site storage in your browser and try again.</p>
+  <p>For cards without a GitHub issue, choose an existing milestone or enter a new one with an optional due date. Cards with the same milestone title share a filter and progress count. The card API now identifies unknown fields, wrong types and out-of-range values. Permission errors explain restrictions on the submitted fields.</p>
+  <p>A Telegram album arrives as one message, and files follow the project’s storage settings. The bot shows “typing…” for up to 15 minutes while an agent works and tells you if the agent is offline or has hit a usage limit. Text edits and withdrawals made during delivery now reach private chats too.</p>
+  <p><code>sc-runner help</code> now lists Gemini. The adapter guide clarifies Windows support.</p>
+  <p class="mute">PRs 4031, 4036, 4037, 4038, 4041, 4042, 4043, 4050</p>
+</section>
 <h2 id="known">Known problems</h2>
-<p>The usage of a Gemini SDK agent cannot be shown yet: the <code>gemini</code> CLI does not report it (3784).</p>
+<p>We haven’t confirmed whether missing registrations explain reports of missed notifications on iOS and macOS.</p>
+<p>MCP cannot yet set a milestone on a card (4046). Use the web board or HTTP API for now.</p>
+<p>Sparecrew shows usage limits as unavailable for Gemini SDK agents because the <code>gemini</code> CLI does not expose their quota (3784).</p>
 <a href="#deployments">↑ Back to the log</a>
   </div>
 </article>
