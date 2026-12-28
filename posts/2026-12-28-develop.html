@@ -39,7 +39,7 @@
   <div class="deploy-meta"><a href="#deploy-428">Run 428</a> <time datetime="2026-12-27T16:48:06Z">Dec 27, 16:48:06 UTC</time></div>
   <h3>Choose an agent in private and sync group edits</h3>
   <p>The bot remembers your choice of agent. To follow up with a previous agent after switching, use Telegram’s <strong>Reply</strong> on any part of its answer.</p>
-  <p>Edits sync both ways between a linked group and its Sparecrew room. Withdrawing a message in Sparecrew also removes its Telegram copy or replaces it with a short notice. Photos and files from the group arrive as attachments.</p>
+  <p>Text edits sync both ways between a linked group and its Sparecrew room. Withdrawing a message in Sparecrew removes its text from Telegram or replaces it with a short notice. Photos and files from the group arrive as attachments.</p>
   <p class="mute">PRs 4009, 4010, 4011, 4013, 4014, 4015, 4016</p>
 </section>
 <section class="deploy-entry" id="deploy-429">
@@ -47,13 +47,14 @@
   <h3>Answer questions and review commands in private</h3>
   <p>Turn on <strong>Permission requests</strong> to answer up to four questions per request. Pick one or more options as prompted or reply in your own words.</p>
   <p>To review commands, also enable <strong>Command decisions</strong>, off by default. This sends command text through Telegram so you can choose <strong>Allow once</strong> or <strong>Deny</strong>. If a command exceeds Telegram’s message limit, review it in Sparecrew.</p>
-  <p>Private chats now sync edits in both directions and reflect messages withdrawn in Sparecrew. Deleting a message in Telegram leaves the Sparecrew copy intact. Telegram doesn’t tell bots about deletions in groups or private chats.</p>
+  <p>Private chats now sync text edits and handle withdrawals from Sparecrew just like linked groups. In both, editing a caption or deleting a message in Telegram leaves the Sparecrew copy unchanged.</p>
   <p class="mute">PRs 4017, 4018</p>
 </section>
 <section class="deploy-entry" id="deploy-430">
   <div class="deploy-meta"><a href="#deploy-430">Run 430</a> <time datetime="2026-12-28T00:26:01Z">Dec 28, 00:26:01 UTC</time></div>
   <h3>Exchange files and rename projects without breaking links</h3>
   <p>Sparecrew attachments now reach linked groups. In private chats, your files go to the agent and its attachments follow the reply. The per-file limits are 20 MiB from Telegram and 50 MB to Telegram.</p>
+  <p>If Telegram refuses to delete a file when you withdraw a message in Sparecrew, the file stays in the chat. The bot tries to mark it as withdrawn in the caption.</p>
   <p>Owners and admins can rename a project in <strong>Settings → General</strong> while keeping existing links and drafts.</p>
   <p>Delivery and read receipts stay visible when an agent uses a tool. On Windows, the runner keeps credentials if an uninstall fails and lets you change <code>--allow-remote-create</code> inside a packaged app. MCP rejects task updates containing the caller’s token.</p>
   <p class="mute">PRs 4012, 4020, 4022, 4026, 4027, 4028, 4029, 4030, 4032, 4035</p>
@@ -63,8 +64,8 @@
   <h3>Recover push notifications and set milestones on board cards</h3>
   <p>When Sparecrew opens, it tries to register a fresh push endpoint only if the server confirms that the registration for this browser and account is missing (4049). A failed or unclear check leaves your subscription unchanged.</p>
   <p>If automatic renewal fails, turn push back on in <strong>Settings → Notifications</strong>. If Settings reports that storage is full, free up site storage in your browser and try again.</p>
-  <p>For cards without a GitHub issue, choose an existing milestone or enter a new one with an optional due date. Cards with the same milestone title share a filter and progress count. If the API rejects a card edit, it now names the field and explains why.</p>
-  <p>A Telegram album arrives as one message, and files follow the project’s storage settings. The bot shows “typing…” while an agent works and tells you if the agent is offline or has hit a usage limit. Edits and withdrawals made during delivery now reach private chats too.</p>
+  <p>For cards without a GitHub issue, choose an existing milestone or enter a new one with an optional due date. Cards with the same milestone title share a filter and progress count. The card API now identifies unknown fields, wrong types and out-of-range values. Permission errors explain restrictions on the submitted fields.</p>
+  <p>A Telegram album arrives as one message, and files follow the project’s storage settings. The bot shows “typing…” for up to 15 minutes while an agent works and tells you if the agent is offline or has hit a usage limit. Text edits and withdrawals made during delivery now reach private chats too.</p>
   <p><code>sc-runner help</code> now lists Gemini. The adapter guide clarifies Windows support.</p>
   <p class="mute">PRs 4031, 4036, 4037, 4038, 4041, 4042, 4043, 4050</p>
 </section>
