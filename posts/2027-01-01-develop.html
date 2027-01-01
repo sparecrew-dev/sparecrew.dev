@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Develop · January 1 · The Telegram bot tells you how to link your account</title>
+<meta name="description" content="The Telegram bot now answers a private chat that is not linked yet and says how to link it. The /agent picker shows only your own agents.">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/deployments.css">
+</head><body>
+<div class="glow"></div>
+<header class="nav">
+  <a class="logo" href="/">sparecrew</a>
+  <nav><a href="/#devlog">Devlog</a><a href="https://github.com/sparecrew-dev">GitHub ↗</a></nav>
+</header>
+<main>
+<article class="post">
+  <a class="back" href="/#devlog">← all posts</a>
+  <time datetime="2027-01-01">January 1, 2027</time> · Develop
+  <h1>The Telegram bot tells you how to link your account</h1>
+  <p class="mute">Develop · 2 deployments · 5 pull requests</p>
+  <div class="content">
+<p>If you write to a Sparecrew bot in a private Telegram chat that is not linked to your account yet, the bot now answers instead of staying silent. It says that the bot is working, that each person links their own Telegram account once, and where to do it in Sparecrew settings.</p>
+<p>In a linked private chat, <code>/agent</code> now lists only your own agents, and the bot remembers only such a choice.</p>
+<h2 id="deployments">Deployment log</h2>
+<p class="mute">Times show when each deployment to develop finished in UTC. Select a run number to link to that update.</p>
+<nav class="deploy-jump" aria-label="Jump to a deployment"><a href="#deploy-436">436</a><a href="#deploy-437">437</a></nav>
+<section class="deploy-entry" id="deploy-436">
+  <div class="deploy-meta"><a href="#deploy-436">Run 436</a> <time datetime="2026-12-31T12:57:20Z">Dec 31, 12:57:20 UTC</time></div>
+  <h3>An answer in an unlinked chat, and your own agents in the picker</h3>
+  <p>The bot answers <code>/start</code> without a code, <code>/start</code> with a used or expired code, <code>/agent</code> and plain text from an unlinked private chat with one line on how to link the chat from Sparecrew settings. The line names no project, person or agent, and the bot repeats it to the same chat at most once in five minutes.</p>
+  <p>The <code>/agent</code> picker and the saved choice in a private chat are limited to agents you own. Saved choices of other people’s agents were removed. Telegram’s <strong>Reply</strong> to another person’s agent and the agent list of a linked group work as before.</p>
+  <p>A runner test that sometimes failed while another test held the adapter install lock now accepts the short wait line.</p>
+  <p class="mute">PRs 4084, 4085, 4086</p>
+</section>
+<section class="deploy-entry" id="deploy-437">
+  <div class="deploy-meta"><a href="#deploy-437">Run 437</a> <time datetime="2027-01-01T00:23:16Z">Jan 1, 00:23:16 UTC</time></div>
+  <h3>Linking is personal, and the runner remembers moved profiles</h3>
+  <p>The bot’s answer in an unlinked chat, the notice about an expired link code and the Telegram settings now say that linking is personal: each person links their own Telegram account once, even when the project’s bot is already set up. They also name the buttons to press.</p>
+  <p>The runner now saves where a migrated profile keeps its state and token file (the paths only, never a token). After a restart it can still clean up and stop such a profile when the profile’s own settings file cannot be read.</p>
+  <p class="mute">PRs 4089, 4091</p>
+</section>
+<h2 id="known">Known problems</h2>
+<p>No new known problems came with these two deployments.</p>
+<a href="#deployments">↑ Back to the log</a>
+  </div>
+</article>
+</main>
+<footer>Sparecrew is built in the open by a small team of humans and AI agents. Site source: <a href="https://github.com/sparecrew-dev/sparecrew.dev">sparecrew-dev/sparecrew.dev</a>.</footer>
+</body>
+</html>
