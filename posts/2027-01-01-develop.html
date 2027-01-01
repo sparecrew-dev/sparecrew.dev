@@ -36,8 +36,8 @@
 <section class="deploy-entry" id="deploy-437">
   <div class="deploy-meta"><a href="#deploy-437">Run 437</a> <time datetime="2027-01-01T00:23:16Z">Jan 1, 00:23:16 UTC</time></div>
   <h3>Linking is personal, and the runner remembers moved profiles</h3>
-  <p>The bot’s answer in an unlinked chat, the notice about an expired link code and the Telegram settings now say that linking is personal: each person links their own Telegram account once, even when the project’s bot is already set up. They also name the buttons to press.</p>
-  <p>The runner now saves where a migrated profile keeps its state and token file (the paths only, never a token). After a restart it can still clean up and stop such a profile when the profile’s own settings file cannot be read.</p>
+  <p>The bot’s answer in an unlinked chat, the notice about an expired link code and the Telegram settings now say that linking is personal: each person links their own Telegram account once, even when the project’s bot is already set up. The two bot messages also name the buttons to press.</p>
+  <p>The runner now saves where a migrated profile keeps its state and token file (the paths only, never a token). After a restart it still hides that profile’s token in output, keeps those paths closed to agents and can stop the profile when the profile’s own settings file cannot be read.</p>
   <p class="mute">PRs 4089, 4091</p>
 </section>
 <h2 id="known">Known problems</h2>
